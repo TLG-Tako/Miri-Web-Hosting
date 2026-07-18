@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miri Privacy Policy</title>
+<script src="site.js"></script>
+<link rel="stylesheet" href="shared.css">
+<style>
+.legal-doc h1{
+font-size:clamp(28px,5vw,44px);
+margin:0 0 6px;
+}
+.legal-doc .updated{
+color:var(--muted);
+margin:0 0 20px;
+}
+.legal-doc h2{
+font-size:20px;
+margin:28px 0 10px;
+}
+.legal-doc p,
+.legal-doc li{
+line-height:1.7;
+font-size:15px;
+}
+.legal-doc ul{
+padding-left:20px;
+margin:8px 0;
+}
+.legal-doc li{
+margin-bottom:6px;
+}
+.legal-doc a{
+color:var(--primary);
+}
+.legal-footer{
+max-width:1080px;
+margin:24px auto 0;
+padding:16px 0 0;
+text-align:center;
+color:var(--muted);
+font-size:13px;
+}
+.legal-footer a{
+color:var(--muted);
+margin:0 8px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav">
+    <div class="nav-links">
+      <a href="/">About</a>
+      <a href="/chat.html">Chat</a>
+      <a href="/stats.html">Stats</a>
+      <a href="/settings.html">Settings</a>
+      <a href="/customization.html">Customization</a>
+      <a href="/creator.html" data-creator-only>Creator</a>
+    </div>
+    <div class="identity-row">
+      <span data-identity></span>
+      <button type="button" data-login-btn>Login</button>
+      <button type="button" data-logout-btn>Logout</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="card legal-doc">
+      <h1>Miri Privacy Policy</h1>
+      <p class="updated">Last updated: 18 July 2026</p>
+
+      <p>Miri is an AI companion Discord bot, paired with this web dashboard, operated by an individual developer ("we", "us", "the operator"). This policy explains what data Miri collects, why, and what rights you have over it.</p>
+
+      <p>This is a good-faith, plain-language description of how Miri actually works today. It is written by the operator, not a lawyer, and is not a substitute for legal advice &mdash; particularly given the sensitivity of the age-verification process described below.</p>
+
+      <p>If you have questions or want to exercise any of the rights below, contact: <strong>cdaseraphin@gmail.com</strong></p>
+
+      <h2>1. Who we are</h2>
+      <p>Miri is operated by a single individual, not a registered company. The same operator runs the Discord bot and this companion web dashboard. Contact for all privacy matters: <strong>cdaseraphin@gmail.com</strong>.</p>
+
+      <h2>2. Data we collect</h2>
+      <p>Using Miri means interacting with an AI system that builds up memory about you and the server you're in, in order to hold coherent conversations and personalize its responses. Specifically, we collect and store:</p>
+      <ul>
+        <li><strong>Discord identifiers</strong>: your Discord user ID, username, and avatar. If you log into this dashboard, we also store your Discord OAuth profile (username, global name, avatar, and the list of servers you share with Miri) to run the dashboard login.</li>
+        <li><strong>Conversation content</strong>: messages you send to Miri, images you share with it (which may be analyzed for content), and summaries/memories the AI generates about your conversations, interests, and facts you've shared.</li>
+        <li><strong>Inferred relationship data</strong>: trust, familiarity, and mood scores; personality traits Miri infers about you; notes and impressions Miri forms over time; how Miri perceives your relationships with other users in shared servers.</li>
+        <li><strong>Moderation records</strong>: warnings, mutes, bans, and flagged-message history, plus internal safety/risk signals used to detect problematic behavior.</li>
+        <li><strong>Premium billing data</strong>: if you or your server subscribes to Miri Premium, we store your Discord ID linked to a Stripe customer/subscription ID. We do not store your card details &mdash; Stripe handles payment processing directly.</li>
+        <li><strong>Virtual economy data</strong>: in-app currency balances and game history from Miri's minigames (slots, blackjack, poker, lottery). This currency has no real-world monetary value and cannot be purchased with real money.</li>
+        <li><strong>Age-verification data</strong>: to access age-gated (18+) features, you may be asked to verify your age by uploading a government-issued ID (driver's license, passport, or birth certificate) in a private ticket channel. This image is reviewed manually by the operator to confirm your age and is then deleted; it is not copied into Miri's databases. A record that you were verified (and the method used) is retained.</li>
+      </ul>
+
+      <h2>3. How we use your data</h2>
+      <p>We use the data above to:</p>
+      <ul>
+        <li>Hold conversations and personalize Miri's responses to you specifically</li>
+        <li>Maintain Miri's memory of your relationship, preferences, and shared history</li>
+        <li>Moderate servers and detect abusive or unsafe behavior</li>
+        <li>Provide and manage Premium subscription features</li>
+        <li>Operate this web dashboard (login, settings, stats, chat)</li>
+        <li>Verify eligibility for age-gated (18+) content and features</li>
+      </ul>
+
+      <h2>4. Third parties we share data with</h2>
+      <p>To provide Miri's features, some data is sent to these third-party service providers, who process it on our behalf:</p>
+      <ul>
+        <li><strong>Together AI</strong> &mdash; receives your message and image content to generate Miri's AI responses and analyze shared images.</li>
+        <li><strong>Google (Custom Search API)</strong> &mdash; receives the text of search queries when you use Miri's search command.</li>
+        <li><strong>Stripe</strong> &mdash; processes Premium subscription payments and stores your billing/card information directly; we only store the resulting customer/subscription identifiers.</li>
+        <li><strong>Discord</strong> &mdash; as the platform Miri operates on, Discord itself processes all messages and account data per its own Privacy Policy.</li>
+      </ul>
+      <p>These providers may process data on servers located outside the UK/EEA. We only share what's needed for them to provide their service to us.</p>
+
+      <h2>5. Legal basis for processing (UK GDPR)</h2>
+      <p>Where UK GDPR applies, our legal bases are:</p>
+      <ul>
+        <li><strong>Consent</strong> &mdash; by using Miri, you consent to the AI processing your messages to respond to you.</li>
+        <li><strong>Contract</strong> &mdash; processing needed to provide Premium features you've subscribed to.</li>
+        <li><strong>Legitimate interests</strong> &mdash; moderation, safety, and abuse-prevention processing, which we consider necessary to keep servers safe.</li>
+      </ul>
+
+      <h2>6. How long we keep your data</h2>
+      <ul>
+        <li>Conversation memory, relationship/personality data, and moderation history are retained indefinitely for as long as you continue interacting with Miri, so it can maintain continuity in your relationship with it. You can request deletion at any time (see Section 7).</li>
+        <li>Technical logs are kept only briefly and deleted automatically: error logs (30 days), console logs (7 days), interaction quality metrics (60 days).</li>
+        <li>Age-verification ID images are deleted after manual review; they are not retained long-term.</li>
+      </ul>
+
+      <h2>7. Your rights</h2>
+      <p>Depending on where you live, you may have the right to:</p>
+      <ul>
+        <li><strong>Access</strong> the personal data we hold about you</li>
+        <li><strong>Correct</strong> inaccurate data</li>
+        <li><strong>Erase</strong> your data ("right to be forgotten")</li>
+        <li><strong>Restrict</strong> or <strong>object</strong> to certain processing</li>
+        <li><strong>Port</strong> your data to another service</li>
+        <li><strong>Withdraw consent</strong> at any time (by no longer using Miri)</li>
+      </ul>
+      <p>Miri does not currently have a self-service command for these requests &mdash; email <strong>cdaseraphin@gmail.com</strong> and we will handle it manually. UK residents also have the right to lodge a complaint with the Information Commissioner's Office (ICO) if you believe your data has been mishandled.</p>
+
+      <h2>8. Age requirement</h2>
+      <p>Miri is intended for users <strong>18 years of age or older</strong>. Certain mature/age-gated features require identity verification via the process described in Section 2. We do not knowingly collect data from anyone under 18, and the verification process exists specifically to prevent this.</p>
+
+      <h2>9. Children's data</h2>
+      <p>Miri is not directed at, and does not knowingly collect data from, children. If we become aware that a user is under 18, their access to age-gated features will be revoked and related verification data deleted.</p>
+
+      <h2>10. Security</h2>
+      <p>We take reasonable measures to protect your data, but no system is completely secure. We cannot guarantee absolute security of data transmitted to or stored by Miri.</p>
+
+      <h2>11. Changes to this policy</h2>
+      <p>We may update this policy as Miri's features change. Material changes will be reflected here with an updated "Last updated" date.</p>
+
+      <h2>12. Contact</h2>
+      <p>For any privacy questions, data requests, or concerns: <strong>cdaseraphin@gmail.com</strong></p>
+    </section>
+  </main>
+
+  <div class="legal-footer">
+    <a href="/privacy.html">Privacy Policy</a>&middot;<a href="/terms.html">Terms of Service</a>
+  </div>
+</div>
+
+<script>hydrateShell();</script>
+</body>
+</html>

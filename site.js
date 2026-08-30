@@ -127,6 +127,7 @@ function enhanceNavigation(isCreator = false, isLoggedIn = false){
         ${makeLink("/", "About")}
         ${makeLink("/chat.html", "Chat")}
         ${isLoggedIn ? makeLink("/games.html", "Games") : ""}
+        ${makeLink("/download.html", "Download App")}
         ${makeLink("/stats.html", "Stats", "data-creator-only")}
       </div>
     <details class="nav-group" open>

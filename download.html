@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download Miri</title>
+<script src="site.js"></script>
+<link rel="stylesheet" href="shared.css">
+<style>
+.download-hero{
+max-width:720px;
+margin:0 auto;
+text-align:center;
+}
+
+.download-title{
+font-size:clamp(30px,6vw,52px);
+line-height:1.05;
+margin:0 0 10px;
+}
+
+.download-subtitle{
+font-size:16px;
+line-height:1.5;
+color:var(--muted);
+margin:0 0 22px;
+}
+
+.download-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:16px 28px;
+font-size:16px;
+border-radius:12px;
+text-decoration:none;
+}
+
+.download-meta{
+margin-top:12px;
+font-size:13px;
+color:var(--muted);
+}
+
+.steps-card{
+max-width:720px;
+margin:24px auto 0;
+}
+
+.steps-card h2{
+margin-top:0;
+}
+
+.steps-card ol{
+padding-left:20px;
+line-height:1.7;
+}
+
+.steps-card li{
+margin-bottom:8px;
+}
+
+.note-box{
+background:var(--surface-alt);
+border:1px solid var(--border);
+border-radius:10px;
+padding:14px 16px;
+font-size:14px;
+line-height:1.6;
+color:var(--muted);
+margin-top:16px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav">
+    <div class="nav-links">
+      <a href="/">About</a>
+      <a href="/chat.html">Chat</a>
+      <a href="/download.html">Download App</a>
+      <a href="/stats.html">Stats</a>
+      <a href="/settings.html">Settings</a>
+      <a href="/customization.html">Customization</a>
+      <a href="/creator.html" data-creator-only>Creator</a>
+    </div>
+    <div class="identity-row">
+      <span data-identity></span>
+      <button type="button" data-login-btn>Login</button>
+      <button type="button" data-logout-btn>Logout</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="card download-hero">
+      <h1 class="download-title">Miri for Android</h1>
+      <p class="download-subtitle">Chat with Miri, gamble, and check quests — right from your phone. This is a direct download, not a Play Store listing, so a couple of one-time steps are needed below.</p>
+      <a class="download-btn primary-btn" href="/downloads/miri.apk" download>Download APK</a>
+      <div class="download-meta" id="apkMeta">Android 8.0 (Oreo) or newer</div>
+    </section>
+
+    <section class="card steps-card">
+      <h2>How to install</h2>
+      <ol>
+        <li>Tap <strong>Download APK</strong> above on your Android phone.</li>
+        <li>Open the downloaded file from your notifications or Downloads folder.</li>
+        <li>If prompted, allow your browser or file manager to <strong>install unknown apps</strong> — this is a one-time, per-app permission, not a device-wide setting.</li>
+        <li>Tap <strong>Install</strong>. Android may show a Play Protect warning since the app isn't distributed through the Play Store — this is expected and safe to continue through.</li>
+        <li>Open Miri and log in with Discord.</li>
+      </ol>
+
+      <div class="note-box">
+        Miri isn't on the Play Store — sideloading like this skips the closed-testing requirements that would otherwise slow things down. Updates are also manual: check back on this page for newer versions rather than expecting an automatic update.
+      </div>
+    </section>
+  </main>
+
+  <div class="legal-footer">
+    <a href="/privacy.html">Privacy Policy</a>&middot;<a href="/terms.html">Terms of Service</a>
+  </div>
+</div>
+
+<script src="download.js"></script>
+</body>
+</html>

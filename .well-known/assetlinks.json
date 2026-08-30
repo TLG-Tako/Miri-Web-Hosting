@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tlgtako.miri",
+      "sha256_cert_fingerprints": [
+        "A8:6A:AD:59:13:AE:A1:18:7D:ED:F4:49:70:43:8A:7F:E5:A7:D9:29:38:76:50:B6:79:4C:E6:9C:F9:90:35:92"
+      ]
+    }
+  }
+]

@@ -130,6 +130,7 @@ function enhanceNavigation(isCreator = false, isLoggedIn = false){
         ${makeLink("/download.html", "Download App")}
         ${makeLink("/stats.html", "Stats", "data-creator-only")}
       </div>
+    </details>
     <details class="nav-group" open>
       <summary><span>Server</span></summary>
       <div class="nav-group-links">
@@ -152,6 +153,9 @@ function enhanceNavigation(isCreator = false, isLoggedIn = false){
     </details>
     ` : ""}
   `;
+  if (!document.body.classList.contains("home") && window.matchMedia("(max-width: 720px)").matches) {
+    navLinks.querySelectorAll(".nav-group").forEach(group => { group.open = false; });
+  }
 }
 
 async function hydrateShell(options = {}){

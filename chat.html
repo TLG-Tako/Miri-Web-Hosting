@@ -56,6 +56,7 @@ gap:10px;
 .input-container{flex-direction:column;}
 }
 </style>
+<link rel="stylesheet" href="twilight.css">
 </head>
 <body>
 <div class="container">
@@ -78,10 +79,10 @@ gap:10px;
   <main>
     <section class="card chat-card">
       <h1>Chat with Miri</h1>
-      <p class="muted">A dedicated chat space, separate from status and diagnostics.</p>
+      <p class="muted">What’s on your mind?</p>
       <div id="chatMessages" class="chat-messages"></div>
       <div class="input-container">
-        <input type="text" id="messageInput" placeholder="Type your message...">
+        <input type="text" id="messageInput" aria-label="Message Miri" placeholder="Message Miri…">
         <button id="sendButton" class="primary-btn" type="button">Send</button>
       </div>
     </section>

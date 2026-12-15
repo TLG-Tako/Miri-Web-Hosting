@@ -57,36 +57,37 @@ gap:10px;
 }
 </style>
 <link rel="stylesheet" href="twilight.css">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="pages.css">
 </head>
-<body>
+<body class="inside chat-page">
 <div class="container">
-  <nav class="top-nav">
-    <div class="nav-links">
-      <a href="/">About</a>
-      <a href="/chat.html">Chat</a>
-      <a href="/stats.html">Stats</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/customization.html">Customization</a>
-      <a href="/creator.html" data-creator-only>Creator</a>
-    </div>
-    <div class="identity-row">
-      <span data-identity></span>
-      <button type="button" data-login-btn>Login</button>
+  <nav class="top-nav" aria-label="Main"><a class="brand" href="/"><img src="/mark.svg" alt="">Miri</a>
+    <a class="shortcut" href="/chat.html">Chat</a>
+    <a class="shortcut" href="/abilities.html">Abilities</a>
+    <a class="shortcut" href="/games.html">Games</a>
+    <details class="explore"><summary>Menu</summary>
+      <div class="nav-links"><a href="/settings.html">Settings</a><a href="/download.html">Android app</a></div>
+    </details>
+    <div class="identity-row"><span data-identity></span>
+      <button type="button" data-login-btn>Login with Discord</button>
       <button type="button" data-logout-btn>Logout</button>
     </div>
   </nav>
 
   <main>
+    <header class="mast"><div class="kicker">Conversation</div><h1>Chat with Miri</h1><p>Pick up a thought, ask a question or just say hello.</p></header>
     <section class="card chat-card">
-      <h1>Chat with Miri</h1>
-      <p class="muted">What’s on your mind?</p>
-      <div id="chatMessages" class="chat-messages"></div>
+
+      <div class="chat-heading"><img src="mark.svg" alt=""> Miri <span id="chatState" role="status">Connecting…</span><button type="button" id="clearChat">Clear chat</button></div>
+      <div id="chatMessages" role="log" class="chat-messages"></div>
+      <div id="starters"><button>Help me plan my week</button><button>Give me a writing prompt</button><button>Tell me a dry joke</button></div>
       <div class="input-container">
         <input type="text" id="messageInput" aria-label="Message Miri" placeholder="Message Miri…">
-        <button id="sendButton" class="primary-btn" type="button">Send</button>
+        <button id="sendButton" disabled class="primary-btn" type="button">Send</button>
       </div>
     </section>
-  </main>
+  </main><footer class="legal-footer"><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></footer>
 </div>
 
 <script src="chat.js"></script>

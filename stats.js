@@ -13,8 +13,10 @@ async function bootStats(){
   checkStatus();
   updateStats();
   updateThoughts();
+  updateEmotion();
 
   setInterval(checkStatus, 30000);
+  setInterval(updateEmotion, 60000);
   setInterval(updateStats, 5000);
   setInterval(updateThoughts, 5000);
 }
@@ -43,7 +45,7 @@ async function updateStats(){
 
     document.getElementById("energy").textContent = formatEnergy(data.energy || data.state?.energy);
     document.getElementById("diary").textContent = data.diary?.summary || data.diarySummary || "None";
-    document.getElementById("vision").textContent = data.vision?.[0] || data.focus || "None";
+
   }catch(err){
     console.error("Stats failed:", err);
   }
@@ -92,4 +94,12 @@ function toTitleCase(value){
     .split(" ")
     .map(part => part ? part[0].toUpperCase() + part.slice(1) : part)
     .join(" ");
+}
+
+async function updateEmotion(){
+  const panel = document.getElementById("emotionDetail");
+  try{
+    const state = await apiFetch("/api/creator/emotions");
+    panel.textContent = "Activation " + Math.round(state.arousal * 100) + "% · Valence " + Number(state.valence).toFixed(2);
+  }catch{panel.textContent = "Detailed emotion data is unavailable.";}
 }

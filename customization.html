@@ -4,185 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Miri Customization Dashboard</title>
-<script>
-(function(){
-const theme = localStorage.getItem("miri_theme") || "light";
-document.documentElement.dataset.theme = theme;
-})();
-</script>
+<script src="site.js"></script>
+<link rel="stylesheet" href="shared.css">
 <style>
-:root{
---bg:#edf3ff;
---surface:#ffffff;
---surface-alt:#f7f9ff;
---text:#1d2433;
---muted:#677086;
---primary:#2f56ff;
---primary-dark:#1f43d4;
---danger:#c54b67;
---success:#1f9a66;
---border:#d6e1ff;
-}
-
-:root[data-theme="dark"]{
---bg:#111827;
---surface:#172033;
---surface-alt:#202a40;
---text:#edf3ff;
---muted:#a9b4cc;
---primary:#7c9cff;
---primary-dark:#5e7cff;
---danger:#f06b8c;
---success:#34c98a;
---border:#33415f;
-}
-
-*{box-sizing:border-box;}
-
-body{
-margin:0;
-padding:24px 18px 40px 292px;
-font-family:"Segoe UI",Tahoma,sans-serif;
-background:radial-gradient(circle at 0% 0%,#fff 0%,var(--bg) 46%,#e4ebff 100%);
-color:var(--text);
-min-width:320px;
-}
-
-:root[data-theme="dark"] body{
-background:radial-gradient(circle at 0% 0%,#24304b 0%,var(--bg) 48%,#0b1020 100%);
-}
-
-.container{
-max-width:1100px;
-margin:0 auto;
-}
-
-.top-nav{
-display:flex;
-position:fixed;
-top:0;
-left:0;
-bottom:0;
-width:260px;
-justify-content:flex-start;
-align-items:stretch;
-flex-direction:column;
-gap:14px;
-margin-bottom:0;
-padding:18px 0;
-background:#333c47;
-border-right:1px solid rgba(255,255,255,0.08);
-box-shadow:12px 0 32px rgba(18,28,52,0.12);
-z-index:10;
-}
-
-.nav-links{
-display:flex;
-flex-direction:column;
-gap:0;
-}
-
-.top-nav a{
-text-decoration:none;
-background:transparent;
-color:#eef3fb;
-padding:14px 22px 14px 54px;
-border-radius:0;
-border-left:4px solid transparent;
-font-size:16px;
-font-weight:700;
-display:flex;
-align-items:center;
-min-height:48px;
-}
-
-.top-nav a:hover,
-.top-nav a[aria-current="page"]{
-background:#2d3540;
-border-left-color:#1eb6ff;
-color:#fff;
-}
-
-.nav-group{
-border-bottom:1px solid rgba(255,255,255,0.03);
-}
-
-.nav-group summary{
-display:flex;
-align-items:center;
-gap:10px;
-min-height:52px;
-padding:0 22px;
-color:#f7f9fd;
-font-size:15px;
-font-weight:800;
-text-transform:uppercase;
-cursor:pointer;
-list-style:none;
-}
-
-.nav-group summary::-webkit-details-marker,
-.collapsible-card summary::-webkit-details-marker{
-display:none;
-}
-
-.nav-group summary::before,
-.collapsible-card summary::before{
-content:"›";
-display:inline-grid;
-place-items:center;
-width:18px;
-height:18px;
-font-size:28px;
-line-height:1;
-transform:rotate(0deg);
-transition:transform .16s ease;
-}
-
-.nav-group[open] summary::before,
-.collapsible-card[open] summary::before{
-transform:rotate(90deg);
-}
-
-.nav-group-links{
-display:grid;
-}
-
-.creator-nav{
-display:none;
-}
-
-h1{margin:0 0 4px;}
-.subtitle{color:var(--muted);margin-bottom:18px;}
-
-.card{
-background:var(--surface);
-border:1px solid var(--border);
-border-radius:14px;
-box-shadow:0 10px 30px rgba(38,56,130,0.08);
-padding:16px;
-margin-bottom:14px;
-}
-
-#identityPanel{display:none;align-items:center;gap:10px;}
-#userAvatar{width:38px;height:38px;border-radius:50%;}
-#userName{font-weight:600;}
-.spacer{flex:1;}
-
-button{
-border:none;
-border-radius:8px;
-cursor:pointer;
-font-weight:600;
-font-size:14px;
-}
-
-#loginBtn{background:var(--success);color:#fff;padding:10px 14px;}
-#inviteBtn{background:#5865f2;color:#fff;padding:10px 14px;}
-#logoutBtn{display:none;background:var(--danger);color:#fff;padding:8px 12px;}
-#saveBtn{background:var(--primary);color:#fff;padding:11px 18px;}
-#saveBtn:hover{background:var(--primary-dark);}
-
 .toolbar{
 display:flex;
 flex-wrap:wrap;
@@ -374,56 +198,24 @@ width:100%;
 }
 </style>
 <link rel="stylesheet" href="twilight.css">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="pages.css">
 </head>
-<body>
+<body class="inside customization-page">
 <div class="container">
-  <div class="top-nav">
-    <div class="nav-links">
-      <details class="nav-group" open>
-        <summary><span>Pages</span></summary>
-        <div class="nav-group-links">
-          <a href="/">About</a>
-          <a href="/chat.html">Chat</a>
-          <a href="/games.html">Games</a>
-          <a href="/stats.html">Stats</a>
-        </div>
-      </details>
-      <details class="nav-group" open>
-        <summary><span>Server</span></summary>
-        <div class="nav-group-links">
-          <a href="/customization.html" aria-current="page">Customization</a>
-          <a href="/customization-commands.html">Command Toggles</a>
-        </div>
-      </details>
-      <details class="nav-group" open>
-        <summary><span>Account</span></summary>
-        <div class="nav-group-links">
-          <a href="/settings.html">Settings</a>
-        </div>
-      </details>
-      <details class="nav-group creator-nav">
-        <summary><span>Creator</span></summary>
-        <div class="nav-group-links">
-          <a href="/creator.html">Creator</a>
-        </div>
-      </details>
+<nav class="top-nav" aria-label="Main"><a class="brand" href="/"><img src="/mark.svg" alt="">Miri</a>
+    <a class="shortcut" href="/chat.html">Chat</a>
+    <a class="shortcut" href="/abilities.html">Abilities</a>
+    <a class="shortcut" href="/games.html">Games</a>
+    <details class="explore"><summary>Menu</summary>
+      <div class="nav-links"><a href="/settings.html">Settings</a><a href="/download.html">Android app</a></div>
+    </details>
+    <div class="identity-row"><span data-identity></span>
+      <button type="button" data-login-btn>Login with Discord</button>
+      <button type="button" data-logout-btn>Logout</button>
     </div>
-  </div>
-
-  <div class="auth-actions">
-    <button id="loginBtn">Login with Discord</button>
-    <button id="inviteBtn" type="button">Invite</button>
-    <button id="logoutBtn">Logout</button>
-  </div>
-
-  <h1>Miri Server Customization</h1>
-  <div class="subtitle">Manage server setup from the web dashboard instead of running multiple setup commands.</div>
-
-  <div id="identityPanel" class="card">
-    <img id="userAvatar" alt="Discord avatar">
-    <div id="userName"></div>
-  </div>
-
+  </nav><main>
+    <header class="mast"><div class="kicker">Server</div><h1>Server settings</h1><p>Set up channels, roles, greetings and rewards.</p></header>
   <div class="card">
     <div class="toolbar">
       <div>
@@ -521,6 +313,7 @@ width:100%;
     </div>
     </div>
   </details>
+</main><footer class="legal-footer"><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></footer>
 </div>
 
 <script src="customization.js"></script>

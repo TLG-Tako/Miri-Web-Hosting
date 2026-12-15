@@ -70,28 +70,27 @@ color:var(--muted);
 }
 </style>
 <link rel="stylesheet" href="twilight.css">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="pages.css">
 </head>
-<body>
+<body class="inside settings-page">
 <div class="container">
-  <nav class="top-nav">
-    <div class="nav-links">
-      <a href="/">About</a>
-      <a href="/chat.html">Chat</a>
-      <a href="/stats.html">Stats</a>
-      <a href="/customization.html">Customization</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/creator.html" data-creator-only>Creator</a>
-    </div>
-    <div class="identity-row">
-      <span data-identity></span>
-      <button type="button" data-login-btn>Login</button>
+  <nav class="top-nav" aria-label="Main"><a class="brand" href="/"><img src="/mark.svg" alt="">Miri</a>
+    <a class="shortcut" href="/chat.html">Chat</a>
+    <a class="shortcut" href="/abilities.html">Abilities</a>
+    <a class="shortcut" href="/games.html">Games</a>
+    <details class="explore"><summary>Menu</summary>
+      <div class="nav-links"><a href="/settings.html">Settings</a><a href="/download.html">Android app</a></div>
+    </details>
+    <div class="identity-row"><span data-identity></span>
+      <button type="button" data-login-btn>Login with Discord</button>
       <button type="button" data-logout-btn>Logout</button>
     </div>
   </nav>
 
   <main>
-    <h1>Miri Settings</h1>
-    <p class="muted">Adjust how the web dashboard looks on this device.</p>
+    <header class="mast"><div class="kicker">Account</div><h1>Settings</h1><p>Choose a theme and manage your subscription.</p></header>
+
 
     <div class="settings-stack">
       <section class="card settings-card">
@@ -112,7 +111,7 @@ color:var(--muted);
           <h2>Billing</h2>
           <p class="muted">Premium unlocks Miri's AI functionality for your server.
             Miri AI runs on a usage-based system, meaning you only pay for what you actually use—no bloated subscriptions, no wasted credits.
-          
+
           Every interaction with Miri (messages, image analysis, and advanced responses) consumes usage based on processing complexity. This keeps the system fair, scalable, and accessible whether you’re a casual user or a power user.</p>
         </div>
         <ul class="billing-features">
@@ -142,7 +141,7 @@ color:var(--muted);
         <div id="premiumServersList"></div>
       </section>
     </div>
-  </main>
+  </main><footer class="legal-footer"><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></footer>
 </div>
 
 <script src="settings.js"></script>

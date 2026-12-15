@@ -11,10 +11,14 @@ let manageableGuildIds = new Set();
 bootCommandCustomization();
 
 async function bootCommandCustomization(){
-  await hydrateShell();
+  const { user } = await hydrateShell();
 
   const allowed = await requirePageAccess("customizationCommands");
   if(!allowed) return;
+  if(!user){
+    saveResult.textContent = "Sign in with Discord to manage commands.";
+    return;
+  }
 
   guildSelect.addEventListener("change", handleGuildChange);
   saveCommandsBtn.addEventListener("click", saveCommandSettings);
@@ -58,7 +62,7 @@ function fillGuildSelect(guilds){
 
 async function handleGuildChange(){
   currentGuildId = guildSelect.value;
-  saveCommandsBtn.disabled = !isManageableGuild(currentGuildId);
+  saveCommandsBtn.disabled = true;
 
   if(!currentGuildId){
     disabledCommands = new Set();
@@ -76,22 +80,26 @@ async function handleGuildChange(){
     return;
   }
 
+  guildSelect.disabled = true;
+  commandsContainer.replaceChildren();
   saveResult.textContent = "Loading command settings...";
   saveResult.style.color = "var(--muted)";
 
   try{
     const data = await apiFetch(`/dashboard/server-vars/${currentGuildId}`);
+    saveCommandsBtn.disabled = false;
     disabledCommands = new Set(Array.isArray(data.settings?.disabledCommands) ? data.settings.disabledCommands : []);
     renderCommands();
     saveResult.textContent = `Loaded command settings for ${data.guild?.name || "selected server"}.`;
   }catch(err){
     saveResult.textContent = err.message || "Failed to load command settings.";
     saveResult.style.color = "var(--danger)";
-  }
+  }finally{ guildSelect.disabled = false; }
 }
 
 function renderCommands(){
   commandsContainer.innerHTML = "";
+  document.getElementById("commandFilter").value = "";
 
   if(!commandCategories.length){
     commandsContainer.innerHTML = "<section class=\"card\"><p class=\"muted\">No commands found.</p></section>";
@@ -150,6 +158,7 @@ function renderCommandCard(command){
   input.type = "checkbox";
   input.checked = !disabledCommands.has(command.name);
   input.dataset.commandName = command.name;
+  input.setAttribute("aria-label", "Enable /" + command.name);
   input.addEventListener("change", () => {
     if(input.checked){
       disabledCommands.delete(command.name);
@@ -185,6 +194,7 @@ async function saveCommandSettings(){
     return;
   }
 
+  guildSelect.disabled = saveCommandsBtn.disabled = true;
   saveResult.textContent = "Saving command settings...";
   saveResult.style.color = "var(--muted)";
 
@@ -203,9 +213,20 @@ async function saveCommandSettings(){
   }catch(err){
     saveResult.textContent = err.message || "Failed to save command settings.";
     saveResult.style.color = "var(--danger)";
-  }
+  }finally{ guildSelect.disabled = saveCommandsBtn.disabled = false; }
 }
 
 function isManageableGuild(guildId){
   return Boolean(guildId && manageableGuildIds.has(String(guildId)));
 }
+
+document.getElementById("commandFilter").addEventListener("input", event => {
+  const term = event.target.value.trim().toLowerCase();
+  for(const group of commandsContainer.children){
+    for(const card of group.querySelectorAll(".command-card")){
+      card.hidden = !card.textContent.toLowerCase().includes(term);
+    }
+    group.hidden = !group.querySelector(".command-card:not([hidden])");
+    if(term) group.open = true;
+  }
+});

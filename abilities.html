@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I can do · Miri</title>
+<script src="site.js"></script>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="twilight.css">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="inside abilities-page"><div class="container"><nav class="top-nav" aria-label="Main"><a class="brand" href="/"><img src="/mark.svg" alt="">Miri</a>
+    <a class="shortcut" href="/chat.html">Chat</a>
+    <a class="shortcut" href="/abilities.html">Abilities</a>
+    <a class="shortcut" href="/games.html">Games</a>
+    <details class="explore"><summary>Menu</summary>
+      <div class="nav-links"><a href="/settings.html">Settings</a><a href="/download.html">Android app</a></div>
+    </details>
+    <div class="identity-row"><span data-identity></span>
+      <button type="button" data-login-btn>Login with Discord</button>
+      <button type="button" data-logout-btn>Logout</button>
+    </div>
+  </nav>
+<main>
+    <header class="mast"><div class="kicker">Discover</div><h1>What I can do</h1><p>Find a web feature, a Discord command or something to ask me.</p></header>
+<section class="card search-row">
+  <input type="search" id="search" placeholder="Find reminders, trivia, moderation…" aria-label="Search abilities">
+  <select id="category" aria-label="Category"><option value="">All categories</option></select>
+  <select id="kind" aria-label="Availability"><option value="">All abilities</option><option>Web</option><option>Command</option><option>Ask Miri</option><option>Message menu</option><option>Feature</option><option>Staff</option><option>Creator</option></select>
+</section>
+<div class="result-bar"><b id="count" role="status"></b><button class="minor" id="reset">Reset filters</button></div>
+<p class="muted">Use slash commands in Discord. For “Ask Miri”, describe what you want in a message. Server permissions and enabled features still apply.</p>
+<div id="results"></div>
+</main><footer class="legal-footer"><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></footer>
+</div><script src="catalog.js"></script><script src="abilities.js"></script></body></html>

@@ -73,31 +73,29 @@ margin-top:16px;
 }
 </style>
 <link rel="stylesheet" href="twilight.css">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="pages.css">
 </head>
-<body>
+<body class="inside download-page">
 <div class="container">
-  <nav class="top-nav">
-    <div class="nav-links">
-      <a href="/">About</a>
-      <a href="/chat.html">Chat</a>
-      <a href="/download.html">Download App</a>
-      <a href="/stats.html">Stats</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/customization.html">Customization</a>
-      <a href="/creator.html" data-creator-only>Creator</a>
-    </div>
-    <div class="identity-row">
-      <span data-identity></span>
-      <button type="button" data-login-btn>Login</button>
+  <nav class="top-nav" aria-label="Main"><a class="brand" href="/"><img src="/mark.svg" alt="">Miri</a>
+    <a class="shortcut" href="/chat.html">Chat</a>
+    <a class="shortcut" href="/abilities.html">Abilities</a>
+    <a class="shortcut" href="/games.html">Games</a>
+    <details class="explore"><summary>Menu</summary>
+      <div class="nav-links"><a href="/settings.html">Settings</a><a href="/download.html">Android app</a></div>
+    </details>
+    <div class="identity-row"><span data-identity></span>
+      <button type="button" data-login-btn>Login with Discord</button>
       <button type="button" data-logout-btn>Logout</button>
     </div>
   </nav>
 
   <main>
+    <header class="mast"><div class="kicker">Android</div><h1>Miri for Android</h1><p>Take your conversations, games and quests with you.</p></header>
     <section class="card download-hero">
-      <h1 class="download-title">Miri for Android</h1>
-      <p class="download-subtitle">Chat with Miri, gamble, and check quests — right from your phone. This is a direct download, not a Play Store listing, so a couple of one-time steps are needed below.</p>
-      <a class="download-btn primary-btn" href="/downloads/miri.apk" download>Download APK</a>
+
+      <h2>Direct APK download</h2><a class="download-btn primary-btn" href="/downloads/miri.apk" download>Download APK</a>
       <div class="download-meta" id="apkMeta">Android 8.0 (Oreo) or newer</div>
     </section>
 
@@ -107,12 +105,12 @@ margin-top:16px;
         <li>Tap <strong>Download APK</strong> above on your Android phone.</li>
         <li>Open the downloaded file from your notifications or Downloads folder.</li>
         <li>If prompted, allow your browser or file manager to <strong>install unknown apps</strong> — this is a one-time, per-app permission, not a device-wide setting.</li>
-        <li>Tap <strong>Install</strong>. Android may show a Play Protect warning since the app isn't distributed through the Play Store — this is expected and safe to continue through.</li>
+        <li>Check the source and any security warnings before installing. If Play Protect blocks the file, stop the installation.</li>
         <li>Open Miri and log in with Discord.</li>
       </ol>
 
       <div class="note-box">
-        Miri isn't on the Play Store — sideloading like this skips the closed-testing requirements that would otherwise slow things down. Updates are also manual: check back on this page for newer versions rather than expecting an automatic update.
+        Miri is distributed directly. Return to this page for updates and turn off the temporary installation permission when you’re done.
       </div>
     </section>
   </main>

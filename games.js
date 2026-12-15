@@ -35,18 +35,31 @@ async function init() {
       return;
     }
 
-    guildSelect.innerHTML = '<option value="">Select a server...</option>' +
-      guilds.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
-
+    guildSelect.replaceChildren(...guilds.map(g => new Option(g.name,g.id)));
     selectedGuild = guilds[0].id;
     guildSelect.value = selectedGuild;
 
     guildSelect.addEventListener('change', async (e) => {
+      if(blackjackInProgress){
+        guildSelect.value = selectedGuild;
+        alert("Finish this hand before changing servers.");
+        return;
+      }
+      guildSelect.disabled = true;
+      document.querySelector(".games-content").inert = true;
       selectedGuild = e.target.value;
+      questState = null;
+      updateGamblingBalance(0);
+      updateQuestBalance(0);
+      updateSpinButton();
+      document.querySelectorAll(".game-result").forEach(node => node.style.display="none");
+      document.querySelectorAll(".poker-cards,.blackjack-cards").forEach(node => node.replaceChildren());
       if (selectedGuild) {
         await loadBalance();
         await loadQuests();
       }
+      document.querySelector(".games-content").inert = false;
+      guildSelect.disabled = false;
     });
 
     await loadBalance();
@@ -58,6 +71,14 @@ async function init() {
 
   // Setup event listeners
   setupEventListeners();
+  const play = new URLSearchParams(location.search).get("play");
+  const category = document.getElementById("gameCategory");
+  category.value = play === "quests" ? "quests" : "gambling";
+  category.dispatchEvent(new Event("change"));
+  const game = document.getElementById("gamblingGame");
+  game.value = ["blackjack","poker"].includes(play) ? play : "slots";
+  game.dispatchEvent(new Event("change"));
+  document.querySelectorAll('.bet-btn[data-bet="5"]').forEach(b => b.classList.add("selected"));
 }
 
 async function loadBalance() {
@@ -84,6 +105,9 @@ async function loadBalance() {
 }
 
 function updateGamblingBalance(balance) {
+  document.querySelectorAll(".balance-display").forEach(row => {
+    row.lastChild.textContent = " " + currencyState.primaryName;
+  });
   const primary = typeof balance === 'number' ? balance : Number(balance || 0);
   document.getElementById('balance').textContent = primary;
   document.getElementById('bjBalance').textContent = primary;
@@ -105,6 +129,23 @@ function updateCurrencyLabels() {
   const secondaryLabel = document.getElementById('questSecondaryName');
   if (primaryLabel) primaryLabel.textContent = `${currencyState.primaryEmoji} ${currencyState.primaryName}`.trim();
   if (secondaryLabel) secondaryLabel.textContent = `${currencyState.secondaryEmoji} ${currencyState.secondaryName}`.trim();
+}
+
+// Keep requests on the selected server and prevent duplicate game actions.
+function gameAction(action) {
+  return async () => {
+    const area = document.querySelector(".games-section");
+    if (area.inert) return;
+    area.inert = true;
+    try { await action(); }
+    finally {
+      area.inert = false;
+      updateSpinButton();
+      document.querySelectorAll(".bet-btn").forEach(button => button.disabled = blackjackInProgress);
+      document.getElementById("gamblingGame").disabled = blackjackInProgress;
+      document.getElementById("gameCategory").disabled = blackjackInProgress;
+    }
+  };
 }
 
 function setupEventListeners() {
@@ -130,22 +171,22 @@ function setupEventListeners() {
   document.querySelectorAll('.bet-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.bet-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
+      document.querySelectorAll('.bet-btn').forEach(b => b.classList.toggle('selected', b.dataset.bet === btn.dataset.bet));
       selectedBet = parseInt(btn.dataset.bet);
       updateSpinButton();
     });
   });
 
   // Slots spin button
-  document.getElementById('spinBtn').addEventListener('click', playSlots);
+  document.getElementById('spinBtn').addEventListener('click', gameAction(playSlots));
 
   // Blackjack controls
-  document.getElementById('dealBtn').addEventListener('click', startBlackjack);
-  document.getElementById('hitBtn').addEventListener('click', () => handleBlackjackAction('hit'));
-  document.getElementById('standBtn').addEventListener('click', () => handleBlackjackAction('stand'));
+  document.getElementById('dealBtn').addEventListener('click', gameAction(startBlackjack));
+  document.getElementById('hitBtn').addEventListener('click', gameAction(() => handleBlackjackAction('hit')));
+  document.getElementById('standBtn').addEventListener('click', gameAction(() => handleBlackjackAction('stand')));
 
   // Poker play button
-  document.getElementById('playPokerBtn').addEventListener('click', playPoker);
+  document.getElementById('playPokerBtn').addEventListener('click', gameAction(playPoker));
 
   document.querySelectorAll('[data-quest-type]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -156,13 +197,15 @@ function setupEventListeners() {
     });
   });
 
-  document.getElementById('convertBtn').addEventListener('click', convertCurrency);
+  document.getElementById('convertBtn').addEventListener('click', gameAction(convertCurrency));
 }
 
 function updateSpinButton() {
   const balance = parseInt(document.getElementById('balance').textContent);
   const spinBtn = document.getElementById('spinBtn');
   spinBtn.disabled = balance < selectedBet;
+  document.getElementById("playPokerBtn").disabled = balance < selectedBet;
+  document.getElementById("dealBtn").disabled = blackjackInProgress || balance < selectedBet;
 }
 
 async function playSlots() {
@@ -193,8 +236,8 @@ async function playSlots() {
     console.error('Slots error:', err);
     alert(err?.message || 'Failed to play slots');
   } finally {
-    spinBtn.disabled = false;
-    spinBtn.textContent = 'Spin!';
+    updateSpinButton();
+    spinBtn.textContent = 'Spin';
   }
 }
 
@@ -302,8 +345,8 @@ function displayBlackjackState(data) {
   const dealerTotalDiv = document.getElementById('dealerTotal');
   const resultDiv = document.getElementById('blackjackResult');
 
-  playerCardsDiv.innerHTML = data.playerCards.map(card => `<div class="card">${card}</div>`).join('');
-  dealerCardsDiv.innerHTML = data.dealerCards.map(card => `<div class="card">${card}</div>`).join('');
+  playerCardsDiv.innerHTML = data.playerCards.map(card => `<div class="card">${escapeHtml(card)}</div>`).join('');
+  dealerCardsDiv.innerHTML = data.dealerCards.map(card => `<div class="card">${escapeHtml(card)}</div>`).join('');
 
   playerTotalDiv.textContent = data.playerTotal;
   dealerTotalDiv.textContent = data.dealerHidden ? '?' : data.dealerTotal;
@@ -333,7 +376,7 @@ async function playPoker() {
     // Show result
     const resultDiv = document.getElementById('pokerResult');
     resultDiv.textContent = data.result;
-    resultDiv.className = 'game-result ' + (data.payout > data.bet ? 'win' : data.payout === data.bet ? 'tie' : 'loss');
+    resultDiv.className = 'game-result ' + (data.payout > selectedBet ? 'win' : data.payout === selectedBet ? 'tie' : 'loss');
     resultDiv.style.display = 'block';
 
     // Update primary gambling balance
@@ -389,7 +432,7 @@ function renderQuests() {
     ? ` Refreshes ${formatTimeLeft(bucket.expiresAt)}.`
     : '';
 
-  summary.textContent = `${bucket.label}: ${completed}/5 complete, ${claimed}/5 claimed. Reward: ${bucket.reward} ${currencyState.secondaryName} each.${refreshText}`;
+  summary.textContent = `${bucket.label}: ${completed}/${bucket.items.length} complete, ${claimed}/${bucket.items.length} claimed. Reward: ${bucket.reward} ${currencyState.secondaryName} each.${refreshText}`;
   list.innerHTML = bucket.items.map(item => {
     const percent = Math.min(100, Math.round((item.progress / item.target) * 100));
     const disabled = !item.complete || item.claimed ? 'disabled' : '';
@@ -408,7 +451,7 @@ function renderQuests() {
   }).join('');
 
   list.querySelectorAll('[data-claim-index]').forEach(btn => {
-    btn.addEventListener('click', () => claimQuest(Number(btn.dataset.claimIndex)));
+    btn.addEventListener('click', gameAction(() => claimQuest(Number(btn.dataset.claimIndex))));
   });
 }
 
@@ -476,9 +519,9 @@ function displayPokerCards(data) {
   const playerDiv = document.getElementById('playerPokerCards');
   const dealerDiv = document.getElementById('dealerPokerCards');
 
-  communityDiv.innerHTML = data.communityCards.map(card => `<div class="card">${card}</div>`).join('');
-  playerDiv.innerHTML = data.playerCards.map(card => `<div class="card">${card}</div>`).join('');
-  dealerDiv.innerHTML = data.dealerCards.map(card => `<div class="card">${card}</div>`).join('');
+  communityDiv.innerHTML = data.communityCards.map(card => `<div class="card">${escapeHtml(card)}</div>`).join('');
+  playerDiv.innerHTML = data.playerCards.map(card => `<div class="card">${escapeHtml(card)}</div>`).join('');
+  dealerDiv.innerHTML = data.dealerCards.map(card => `<div class="card">${escapeHtml(card)}</div>`).join('');
 
   document.getElementById('playerHand').textContent = data.playerHand;
   document.getElementById('dealerHand').textContent = data.dealerHand;
@@ -486,15 +529,15 @@ function displayPokerCards(data) {
 
 function showLoginRequired() {
   document.querySelector('.games-card').innerHTML = `
-    <h1>Games</h1>
+
     <p>You must be logged in to play games.</p>
-    <button onclick="login()">Login with Discord</button>
+    <button class="primary-btn" onclick="login()">Login with Discord</button>
   `;
 }
 
 function showNoGuilds() {
   document.querySelector('.games-card').innerHTML = `
-    <h1>Games</h1>
+
     <p>You must be a member of a server with Miri to play games.</p>
   `;
 }
@@ -506,7 +549,13 @@ function showGuildLoadError(message) {
     return;
   }
 
-  showNoGuilds();
+  const area = document.querySelector('.games-card');
+  area.textContent = "Couldn’t load your servers. ";
+  const reload = document.createElement('button');
+  reload.className = 'minor';
+  reload.textContent = 'Retry';
+  reload.onclick = () => location.reload();
+  area.append(reload);
 }
 
 // Initialize when DOM is loaded

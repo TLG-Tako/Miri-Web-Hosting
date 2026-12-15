@@ -17,7 +17,7 @@ const statusEl = document.getElementById("status");
   }
 
   try{
-    const redirectUri = `${window.location.origin}${window.location.pathname}`;
+    const redirectUri = window.location.origin + "/callback";
 
     const res = await fetch(`${API_BASE}/auth/discord/exchange`, {
       method: "POST",
@@ -46,7 +46,8 @@ const statusEl = document.getElementById("status");
 
     statusEl.textContent = "Login complete. Redirecting...";
 
-    const safePath = targetPath.startsWith("/") ? targetPath : "/";
+    const dest = new URL(targetPath, location.origin);
+    const safePath = dest.origin === location.origin ? dest.pathname + dest.search + dest.hash : "/";
     window.location.replace(safePath);
   }catch(err){
     statusEl.textContent = err.message || "Login failed.";

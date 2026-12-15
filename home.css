@@ -142,3 +142,8 @@ dialog button {position:absolute;right:8px;top:8px;font-size:24px;width:42px;hei
 @media(min-width:1700px){
   .home:before {background-size:100% 100%}
 }
+
+.discover {display:flex;flex-wrap:wrap;gap:24px;padding:25px 0;border-top:1px solid var(--border)}
+.discover a {color:var(--accent);font-weight:600;text-decoration:none}
+.discover a:hover {text-decoration:underline}
+.home .locked-card {margin-top:120px}

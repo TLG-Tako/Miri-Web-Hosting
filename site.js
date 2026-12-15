@@ -46,7 +46,7 @@ async function apiFetch(path, options = {}){
   const data = await res.json().catch(() => ({}));
 
   if(!res.ok){
-    throw new Error(data.error || `Request failed (${res.status})`);
+    throw Object.assign(new Error(data.error || `Request failed (${res.status})`), {status:res.status});
   }
 
   return data;
@@ -56,14 +56,14 @@ async function getCurrentUser(){
   try{
     const data = await apiFetch("/auth/me");
     return data.user || null;
-  }catch{
-    localStorage.removeItem("miri_token");
+  }catch(error){
+    if(error.status === 401) localStorage.removeItem("miri_token");
     return null;
   }
 }
 
 function login(){
-  localStorage.setItem("miri_post_auth_path", window.location.pathname || "/");
+  localStorage.setItem("miri_post_auth_path", window.location.pathname + window.location.search + window.location.hash);
   window.location.href = DISCORD_OAUTH_URL;
 }
 
@@ -109,8 +109,8 @@ function enhanceNavigation(isCreator = false, isLoggedIn = false){
   const links = Array.from(navLinks.querySelectorAll("a"));
   const makeLink = (href, label, extra = "") => {
     const source = links.find(link => link.getAttribute("href") === href);
-    const activePath = window.location.pathname === "/" ? "/" : window.location.pathname.replace(/\/$/, "");
-    const linkPath = href === "/" ? "/" : href.replace(/\/$/, "");
+    const activePath = window.location.pathname.replace(/\.html$|\/$/, "");
+    const linkPath = href.replace(/\.html$|\/$/, "");
     const isActive = activePath === linkPath;
     const creatorAttr = extra.includes("data-creator-only") ? " data-creator-only" : "";
     const activeAttr = isActive ? " aria-current=\"page\"" : "";
@@ -126,9 +126,12 @@ function enhanceNavigation(isCreator = false, isLoggedIn = false){
       <div class="nav-group-links">
         ${makeLink("/", "About")}
         ${makeLink("/chat.html", "Chat")}
-        ${isLoggedIn ? makeLink("/games.html", "Games") : ""}
-        ${makeLink("/download.html", "Download App")}
-        ${makeLink("/stats.html", "Stats", "data-creator-only")}
+        ${makeLink("/abilities.html", "Abilities")}
+        ${makeLink("/reminders.html", "Reminders")}
+        ${makeLink("/games.html", "Games")}
+        ${makeLink("/download.html", "Android app")}
+        <a href="${BOT_INVITE_URL}">Add to Discord ↗</a>
+        ${isCreator ? makeLink("/stats.html", "Stats", "data-creator-only") : ""}
       </div>
     </details>
     <details class="nav-group" open>
@@ -153,8 +156,22 @@ function enhanceNavigation(isCreator = false, isLoggedIn = false){
     </details>
     ` : ""}
   `;
-  if (!document.body.classList.contains("home") && window.matchMedia("(max-width: 720px)").matches) {
-    navLinks.querySelectorAll(".nav-group").forEach(group => { group.open = false; });
+  const menu = nav.querySelector(".explore");
+  if(menu){
+    document.addEventListener("click", event => {
+      if(!menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", event => {
+      if(event.key === "Escape" && menu.open){
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  }
+  for(const link of nav.querySelectorAll(".shortcut")){
+    if(link.pathname.replace(/\.html$/, "") === location.pathname.replace(/\.html$/, "")){
+      link.setAttribute("aria-current", "page");
+    }
   }
 }
 
@@ -169,7 +186,7 @@ async function hydrateShell(options = {}){
   const identityRow = document.querySelector(".identity-row");
   const creatorLinks = document.querySelectorAll("[data-creator-only]");
 
-  ensureInviteButton(identityRow);
+  if(!document.querySelector(".explore")) ensureInviteButton(identityRow);
   const ensuredInviteBtn = document.querySelector("[data-invite-btn]") || inviteBtn;
   if(loginBtn && loginBtn.textContent.trim() === "Login") loginBtn.textContent = "Login with Discord";
   if(loginBtn) loginBtn.addEventListener("click", login);
@@ -233,8 +250,24 @@ function showLockedPage(message){
     </section>
   `;
 
-  const loginBtn = document.querySelector("[data-login-btn]");
-  if(loginBtn) loginBtn.addEventListener("click", login);
+  main.querySelector("[data-login-btn]").addEventListener("click", login);
 }
 
 applyStoredTheme();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const legal = document.querySelector(".legal-doc");
+  if(!legal) return;
+  const nav = document.createElement("div");
+  nav.className = "legal-links";
+  const picker = document.createElement("select");
+  picker.setAttribute("aria-label","Jump to section");
+  picker.add(new Option("Jump to a section…",""));
+  legal.querySelectorAll("h2").forEach((heading,index)=>{
+    heading.id = "section-" + (index + 1);
+    picker.add(new Option(heading.textContent,heading.id));
+  });
+  picker.onchange = () => {if(picker.value) location.hash = picker.value;};
+  nav.append(picker);
+  legal.prepend(nav);
+});

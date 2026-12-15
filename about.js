@@ -12,17 +12,6 @@ switches.forEach((button, index) => {
   });
 });
 document.getElementById("invite").href = BOT_INVITE_URL;
-const menu = document.querySelector(".explore");
-document.addEventListener("click", event => {
-  if(!menu.contains(event.target)) menu.open = false;
-});
-document.addEventListener("keydown", event => {
-  if(event.key === "Escape" && menu.open){
-    menu.open = false;
-    menu.querySelector("summary").focus();
-  }
-});
-
 const viewer = document.getElementById("imageModal");
 const enlarged = document.getElementById("modalImage");
 document.getElementById("closeImageModal").onclick = () => viewer.close();
@@ -36,6 +25,13 @@ async function initAbout(){
   if(!allowed) return;
   refreshProfile();
   if(user) setupTimeline();
+  else if(location.hash === "#memories"){
+    const panel = document.querySelector("#memories");
+    panel.hidden = false;
+    panel.open = true;
+    panel.querySelector("p").textContent = "Sign in with Discord to view your saved memories.";
+    panel.scrollIntoView();
+  }
   const config = await apiFetch("/web-config/public").catch(() => null);
   const about = config?.about || {};
   const fields = {
@@ -63,6 +59,7 @@ async function initAbout(){
     grid.append(button);
   }
   document.querySelector(".profile").hidden = false;
+  if(location.hash === "#about") document.querySelector("#about").scrollIntoView();
   renderList("capabilities", about, "What can Miri do?", [
     "Keep track of conversation context and set reminders.",
     "Welcome members, assign roles and help moderate your server."
@@ -108,6 +105,10 @@ function setupTimeline(){
   const status = document.getElementById("memoryStatus");
   let request = 0;
   panel.hidden = false;
+  if(location.hash === "#memories"){
+    panel.open = true;
+    panel.scrollIntoView();
+  }
   function clear(){
     request++;
     timeline.replaceChildren();

@@ -1,6 +1,8 @@
 const PAGE_LABELS = {
   about: "About",
   chat: "Chat",
+  reminders: "Reminders",
+  abilities: "Abilities",
   games: "Games",
   stats: "Stats",
   customization: "Customization",
@@ -39,6 +41,7 @@ async function bootCreator(){
   photoUploadInput.addEventListener("change", handlePhotoUpload);
   saveCreatorBtn.addEventListener("click", saveCreatorConfig);
 
+  saveCreatorBtn.disabled = true;
   await loadCreatorConfig();
   await loadCreatorGuilds();
 }
@@ -52,6 +55,7 @@ async function loadCreatorConfig(){
     setBillingFields(config.billing || {});
     renderLocks(config.pageLocks || {});
     saveResult.textContent = "";
+    saveCreatorBtn.disabled = false;
   }catch(err){
     saveResult.textContent = err.message || "Failed to load creator settings.";
   }
@@ -199,6 +203,7 @@ function collectPageLocks(){
 }
 
 async function saveCreatorConfig(){
+  saveCreatorBtn.disabled = true;
   saveResult.textContent = "Saving...";
   saveResult.style.color = "var(--muted)";
 
@@ -233,7 +238,7 @@ async function saveCreatorConfig(){
   }catch(err){
     saveResult.textContent = err.message || "Failed to save changes.";
     saveResult.style.color = "var(--danger)";
-  }
+  }finally{ saveCreatorBtn.disabled = false; }
 }
 
 function getLines(value){
@@ -251,7 +256,7 @@ async function loadCreatorGuilds(){
     const data = await apiFetch("/dashboard/guilds");
     renderCreatorGuilds(data.guilds || []);
   }catch(err){
-    creatorGuildList.innerHTML = `<p class='muted'>${err.message || "Failed to load guilds."}</p>`;
+    creatorGuildList.textContent = err.message || "Failed to load guilds.";
   }
 }
 

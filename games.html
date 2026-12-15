@@ -99,7 +99,7 @@ gap:8px;
 justify-content:center;
 margin:16px 0;
 }
-.card{
+:is(.blackjack-cards,.poker-cards) .card{
 padding:8px 12px;
 background:var(--surface);
 border:1px var(--border) solid;
@@ -230,41 +230,39 @@ color:var(--text);
 }
 </style>
 <link rel="stylesheet" href="twilight.css">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="pages.css">
 </head>
-<body>
+<body class="inside games-page">
 <div class="container">
-  <nav class="top-nav">
-    <div class="nav-links">
-      <a href="/">About</a>
-      <a href="/chat.html">Chat</a>
-      <a href="/games.html">Games</a>
-      <a href="/stats.html">Stats</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/customization.html">Customization</a>
-      <a href="/creator.html" data-creator-only>Creator</a>
-    </div>
-    <div class="identity-row">
-      <span data-identity></span>
-      <button type="button" data-login-btn>Login</button>
+  <nav class="top-nav" aria-label="Main"><a class="brand" href="/"><img src="/mark.svg" alt="">Miri</a>
+    <a class="shortcut" href="/chat.html">Chat</a>
+    <a class="shortcut" href="/abilities.html">Abilities</a>
+    <a class="shortcut" href="/games.html">Games</a>
+    <details class="explore"><summary>Menu</summary>
+      <div class="nav-links"><a href="/settings.html">Settings</a><a href="/download.html">Android app</a></div>
+    </details>
+    <div class="identity-row"><span data-identity></span>
+      <button type="button" data-login-btn>Login with Discord</button>
       <button type="button" data-logout-btn>Logout</button>
     </div>
   </nav>
 
   <main>
+    <header class="mast"><div class="kicker">Play</div><h1>Games & quests</h1><p>Pick a server to play with virtual currency and collect quest rewards.</p></header>
     <section class="card games-card">
-      <h1>Games</h1>
-      <p class="muted">Play games and earn rewards with your server balance.</p>
+
 
       <div class="games-section">
         <div class="games-dropdown">
-          <select id="guildSelect">
+          <label for="guildSelect">Server</label><select id="guildSelect">
             <option value="">Select a server...</option>
           </select>
         </div>
         <div class="games-dropdown">
-          <select id="gameCategory">
+          <label for="gameCategory">Activity</label><select id="gameCategory">
             <option value="">Select a category...</option>
-            <option value="gambling">Gambling</option>
+            <option value="gambling">Table games & slots</option>
             <option value="quests">Quests</option>
           </select>
         </div>
@@ -272,7 +270,7 @@ color:var(--text);
         <div class="games-content">
           <div id="gamblingContent" class="game-container">
             <div class="games-dropdown">
-              <select id="gamblingGame">
+              <label for="gamblingGame">Game</label><select id="gamblingGame">
                 <option value="">Select a game...</option>
                 <option value="slots">Slots</option>
                 <option value="blackjack">Blackjack</option>
@@ -284,15 +282,15 @@ color:var(--text);
               <div class="balance-display">Primary Balance: <span id="balance">0</span> coins</div>
               <div class="game-ui">
                 <div class="slots-grid" id="slotsGrid">
-                  <div class="slot-cell">🎰</div>
-                  <div class="slot-cell">🎰</div>
-                  <div class="slot-cell">🎰</div>
-                  <div class="slot-cell">🎰</div>
-                  <div class="slot-cell">🎰</div>
-                  <div class="slot-cell">🎰</div>
-                  <div class="slot-cell">🎰</div>
-                  <div class="slot-cell">🎰</div>
-                  <div class="slot-cell">🎰</div>
+                  <div class="slot-cell">☾</div>
+                  <div class="slot-cell">✧</div>
+                  <div class="slot-cell">◆</div>
+                  <div class="slot-cell">✦</div>
+                  <div class="slot-cell">☾</div>
+                  <div class="slot-cell">✦</div>
+                  <div class="slot-cell">◆</div>
+                  <div class="slot-cell">✧</div>
+                  <div class="slot-cell">☾</div>
                 </div>
                 <div class="bet-buttons">
                   <button class="bet-btn" data-bet="5">5</button>
@@ -301,7 +299,7 @@ color:var(--text);
                   <button class="bet-btn" data-bet="50">50</button>
                   <button class="bet-btn" data-bet="100">100</button>
                 </div>
-                <button id="spinBtn" class="spin-btn" disabled>Spin!</button>
+                <button id="spinBtn" class="spin-btn" disabled>Spin</button>
                 <div id="slotsResult" class="game-result" style="display:none;"></div>
               </div>
             </div>
@@ -402,7 +400,7 @@ color:var(--text);
         </div>
       </div>
     </section>
-  </main>
+  </main><footer class="legal-footer"><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></footer>
 </div>
 
 <script src="games.js"></script>

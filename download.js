@@ -6,6 +6,11 @@ async function loadApkMeta(){
 
   try{
     const res = await fetch("/downloads/miri.apk", { method: "HEAD" });
+    if(!res.ok){
+      document.querySelector(".download-btn").removeAttribute("href");
+      metaEl.textContent = "The download is currently unavailable. Please try again later.";
+      return;
+    }
     const bytes = Number(res.headers.get("content-length"));
     const sizeText = bytes ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : null;
     metaEl.textContent = sizeText

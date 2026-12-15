@@ -98,27 +98,30 @@ async function renderPremiumServers(user){
       return;
     }
 
-    const listHtml = guilds.map(guild => `
-      <div class="setting-row">
-        <div>
-          <div class="setting-title">${guild.name}</div>
-          <div class="muted">Premium: ${guild.premiumEnabled ? 'Enabled' : 'Disabled'}</div>
-          ${guild.hasOutstandingPayments ? '<div class="muted" style="color: #ff6b6b;">Outstanding payments</div>' : ''}
-        </div>
-        <button type="button" class="button-link" onclick="togglePremium('${guild.id}', ${guild.premiumEnabled})">
-          ${guild.premiumEnabled ? 'Deactivate' : 'Activate'}
-        </button>
-      </div>
-    `).join('');
-
-    premiumServersList.innerHTML = listHtml;
+    premiumServersList.replaceChildren();
+    for(const guild of guilds){
+      const row = document.createElement("div");
+      row.className = "setting-row";
+      const title = document.createElement("strong");
+      title.textContent = guild.name + (guild.hasOutstandingPayments ? " · Outstanding payments" : "");
+      const button = document.createElement("button");
+      button.className = "button-link";
+      button.textContent = guild.premiumEnabled ? "Deactivate premium" : "Activate premium";
+      button.onclick = async () => {
+        button.disabled = true;
+        try { await togglePremium(guild.id,Boolean(guild.premiumEnabled),user); }
+        finally { button.disabled = false; }
+      };
+      row.append(title,button);
+      premiumServersList.append(row);
+    }
   } catch (err) {
     console.error("Failed to load guilds:", err);
     premiumServersList.innerHTML = "<p>Failed to load servers.</p>";
   }
 }
 
-async function togglePremium(guildId, currentlyEnabled){
+async function togglePremium(guildId, currentlyEnabled,user){
   const action = currentlyEnabled ? 'deactivate' : 'activate';
 
   try {
@@ -130,8 +133,7 @@ async function togglePremium(guildId, currentlyEnabled){
 
     if(response.success){
       // Reload the list
-      const shell = await hydrateShell();
-      await renderPremiumServers(shell.user);
+      await renderPremiumServers(user);
     } else {
       alert(`Failed to ${action} premium: ${response.error}`);
     }

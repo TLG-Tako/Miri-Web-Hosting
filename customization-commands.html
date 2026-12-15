@@ -87,28 +87,27 @@ margin:0;
 #saveResult{font-weight:700;}
 </style>
 <link rel="stylesheet" href="twilight.css">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="pages.css">
 </head>
-<body>
+<body class="inside customization-commands-page">
 <div class="container">
-  <nav class="top-nav">
-    <div class="nav-links">
-      <a href="/">About</a>
-      <a href="/chat.html">Chat</a>
-      <a href="/stats.html">Stats</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/customization.html">Customization</a>
-      <a href="/creator.html" data-creator-only>Creator</a>
-    </div>
-    <div class="identity-row">
-      <span data-identity></span>
-      <button type="button" data-login-btn>Login</button>
+  <nav class="top-nav" aria-label="Main"><a class="brand" href="/"><img src="/mark.svg" alt="">Miri</a>
+    <a class="shortcut" href="/chat.html">Chat</a>
+    <a class="shortcut" href="/abilities.html">Abilities</a>
+    <a class="shortcut" href="/games.html">Games</a>
+    <details class="explore"><summary>Menu</summary>
+      <div class="nav-links"><a href="/settings.html">Settings</a><a href="/download.html">Android app</a></div>
+    </details>
+    <div class="identity-row"><span data-identity></span>
+      <button type="button" data-login-btn>Login with Discord</button>
       <button type="button" data-logout-btn>Logout</button>
     </div>
   </nav>
 
   <main>
-    <h1>Command Toggles</h1>
-    <p class="muted">Enable or disable Miri commands for a selected server.</p>
+    <header class="mast"><div class="kicker">Server</div><h1>Command access</h1><p>Choose which commands members can use in each server.</p></header>
+
 
     <section class="card">
       <div class="toolbar">
@@ -123,8 +122,8 @@ margin:0;
       <div id="saveResult" class="muted"></div>
     </section>
 
-    <div id="commandsContainer"></div>
-  </main>
+    <input type="search" id="commandFilter" placeholder="Find a command" aria-label="Find a command"><div id="commandsContainer"></div>
+  </main><footer class="legal-footer"><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></footer>
 </div>
 
 <script src="customization-commands.js"></script>

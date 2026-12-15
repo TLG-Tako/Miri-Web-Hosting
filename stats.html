@@ -42,28 +42,27 @@ line-height:1.35;
 .wide{grid-column:1/-1;}
 </style>
 <link rel="stylesheet" href="twilight.css">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="pages.css">
 </head>
-<body>
+<body class="inside stats-page">
 <div class="container">
-  <nav class="top-nav">
-    <div class="nav-links">
-      <a href="/">About</a>
-      <a href="/chat.html">Chat</a>
-      <a href="/stats.html" data-creator-only>Stats</a>
-      <a href="/settings.html">Settings</a>
-      <a href="/customization.html">Customization</a>
-      <a href="/creator.html" data-creator-only>Creator</a>
-    </div>
-    <div class="identity-row">
-      <span data-identity></span>
-      <button type="button" data-login-btn>Login</button>
+  <nav class="top-nav" aria-label="Main"><a class="brand" href="/"><img src="/mark.svg" alt="">Miri</a>
+    <a class="shortcut" href="/chat.html">Chat</a>
+    <a class="shortcut" href="/abilities.html">Abilities</a>
+    <a class="shortcut" href="/games.html">Games</a>
+    <details class="explore"><summary>Menu</summary>
+      <div class="nav-links"><a href="/settings.html">Settings</a><a href="/download.html">Android app</a></div>
+    </details>
+    <div class="identity-row"><span data-identity></span>
+      <button type="button" data-login-btn>Login with Discord</button>
       <button type="button" data-logout-btn>Logout</button>
     </div>
   </nav>
 
   <main>
-    <h1>Miri Stats</h1>
-    <p class="muted">Status, mood, thoughts, and diagnostics live here now.</p>
+    <header class="mast"><div class="kicker">Creator</div><h1>Miri’s activity</h1><p>Check availability, mood and recent reflections.</p></header>
+
     <div id="status" class="status offline">Checking status...</div>
 
     <section class="card">
@@ -89,12 +88,12 @@ line-height:1.35;
           <div id="diary" class="value">Loading...</div>
         </div>
         <div class="field state-item wide">
-          <span class="label">Vision Focus</span>
-          <div id="vision" class="value">Loading...</div>
+          <span class="label">Emotional state</span>
+          <div id="emotionDetail" class="value">Loading...</div>
         </div>
       </div>
     </section>
-  </main>
+  </main><footer class="legal-footer"><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></footer>
 </div>
 
 <script src="stats.js"></script>

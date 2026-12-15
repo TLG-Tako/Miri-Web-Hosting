@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reminders · Miri</title>
+<script src="site.js"></script>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="twilight.css">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="inside reminders-page"><div class="container"><nav class="top-nav" aria-label="Main"><a class="brand" href="/"><img src="/mark.svg" alt="">Miri</a>
+    <a class="shortcut" href="/chat.html">Chat</a>
+    <a class="shortcut" href="/abilities.html">Abilities</a>
+    <a class="shortcut" href="/games.html">Games</a>
+    <details class="explore"><summary>Menu</summary>
+      <div class="nav-links"><a href="/settings.html">Settings</a><a href="/download.html">Android app</a></div>
+    </details>
+    <div class="identity-row"><span data-identity></span>
+      <button type="button" data-login-btn>Login with Discord</button>
+      <button type="button" data-logout-btn>Logout</button>
+    </div>
+  </nav>
+<main>
+    <header class="mast"><div class="kicker">Personal</div><h1>Reminders</h1><p>I’ll send a Discord DM when it’s time.</p></header>
+<div class="reminder-grid">
+  <form class="card" id="schedule">
+    <h2>New reminder</h2>
+    <label for="note">What should I remind you about?</label>
+    <textarea id="note" required maxlength="1500" placeholder="Check in with the team"></textarea>
+    <label for="when">Local date and time</label>
+    <input id="when" type="datetime-local" required>
+    <p id="zone" class="muted"></p>
+    <div class="shortcuts"><button type="button" data-delay="15">In 15 minutes</button><button type="button" data-delay="60">In an hour</button></div>
+    <button type="submit" class="primary-btn" disabled>Schedule reminder</button>
+    <p id="notice" role="status"></p>
+  </form>
+  <section class="card"><div class="result-bar"><h2>Coming up</h2><button class="minor" id="refresh" disabled>Refresh</button></div>
+    <p id="queueStatus" class="muted" role="status">Connecting…</p><ol id="queue"></ol></section>
+</div></main><footer class="legal-footer"><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></footer>
+</div><script src="reminders.js"></script></body></html>

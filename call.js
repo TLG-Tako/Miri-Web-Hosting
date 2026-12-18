@@ -182,7 +182,7 @@
       call.stream = stream;
       stream.getAudioTracks()[0].onended = () => { if (active === call) fail("Microphone disconnected."); };
       status.textContent = "Connecting…";
-      const result = await post(call,"start",JSON.stringify({consent:true}));
+      const result = await post(call,"start",JSON.stringify({consent:true,memoryVersion:Number(byId("voiceNotice").dataset.memoryVersion)}));
       call.id = result.call;
       if (active !== call) return void post(call,"end").catch(() => {});
       if (!call.id) throw Error("Call unavailable.");

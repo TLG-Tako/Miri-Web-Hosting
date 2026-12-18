@@ -59,6 +59,7 @@ gap:10px;
 <link rel="stylesheet" href="twilight.css">
 <link rel="icon" href="/mark.svg">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="call.css">
 </head>
 <body class="inside chat-page">
 <div class="container">
@@ -79,7 +80,7 @@ gap:10px;
     <header class="mast"><div class="kicker">Conversation</div><h1>Chat with Miri</h1><p>Pick up a thought, ask a question or just say hello.</p></header>
     <section class="card chat-card">
 
-      <div class="chat-heading"><img src="mark.svg" alt=""> Miri <span id="chatState" role="status">Connecting…</span><button type="button" id="clearChat">Clear chat</button></div>
+      <div class="chat-heading"><img src="mark.svg" alt=""> Miri <span id="chatState" role="status">Connecting…</span><button type="button" id="openCall" class="primary-btn" hidden>Call Miri</button><button type="button" id="clearChat">Clear chat</button></div>
       <div id="chatMessages" role="log" class="chat-messages"></div>
       <div id="starters"><button>Help me plan my week</button><button>Give me a writing prompt</button><button>Tell me a dry joke</button></div>
       <div class="input-container">
@@ -90,6 +91,22 @@ gap:10px;
   </main><footer class="legal-footer"><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></footer>
 </div>
 
+<dialog id="voiceCall" aria-labelledby="voiceTitle">
+  <div class="call-body">
+    <div class="kicker">Private voice call</div>
+    <div id="voiceOrb"><img src="/mark.svg" alt=""></div>
+    <h2 id="voiceTitle">Call Miri</h2>
+    <p role="status" id="voiceStatus">Speak in English. No wake word needed.</p>
+    <div id="voiceLog" role="log" aria-label="Call captions" hidden></div>
+    <p id="voiceNotice">Starting a call sends your speech to Together and Miri’s replies to Fish Audio. The call history clears when you hang up. Reminders, games and tool records can persist.</p>
+    <div class="voiceActions">
+      <button type="button" id="voiceStart" class="primary-btn">Start call</button>
+      <button type="button" id="voiceMute" aria-pressed="false" hidden>Mute mic</button>
+      <button type="button" id="voiceEnd">Cancel</button>
+    </div>
+  </div>
+</dialog>
 <script src="chat.js"></script>
+<script src="call.js"></script>
 </body>
 </html>

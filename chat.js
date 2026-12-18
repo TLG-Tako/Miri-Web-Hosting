@@ -12,6 +12,7 @@ async function bootChat(){
   const shell = await hydrateShell();
   if(!await requirePageAccess("chat")) return;
   currentUser = shell.user;
+  document.getElementById("openCall").hidden = !currentUser;
   chatState.textContent = currentUser ? "Ready" : "Sign in to chat";
   sendButton.disabled = false;
   if(!currentUser){
